@@ -1,10 +1,14 @@
 from fastapi import FastAPI
 
+from app.routes.users import router as users_router
+
 app = FastAPI(
     title="SecureShop API",
     version="0.1.0",
     description="API de e-commerce construída com segurança desde o início.",
 )
+
+app.include_router(users_router)
 
 
 @app.get("/v1/health")
