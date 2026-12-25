@@ -3,6 +3,7 @@ import os
 os.environ.setdefault("POSTGRES_USER", "teste")
 os.environ.setdefault("POSTGRES_PASSWORD", "teste")
 os.environ.setdefault("POSTGRES_DB", "teste")
+os.environ.setdefault("JWT_SECRET_KEY", "chave-de-teste-com-pelo-menos-32-caracteres")
 
 import pytest
 from fastapi.testclient import TestClient
