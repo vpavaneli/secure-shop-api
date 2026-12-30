@@ -37,3 +37,26 @@ def client(session):
     with TestClient(app) as client:
         yield client
     app.dependency_overrides.clear()
+
+@pytest.fixture
+def make_user(client, session):
+    """Cria um usuário com o perfil pedido e devolve os cabeçalhos com o token."""
+    from app.scripts.set_role import set_role
+
+    contador = {"n": 0}
+
+    def _make_user(role: str = "customer") -> dict:
+        contador["n"] += 1
+        email = f"{role}{contador['n']}@teste.com"
+        password = "uma senha bem comprida"
+        client.post(
+            "/v1/users",
+            json={"email": email, "full_name": "Usuario Teste", "password": password},
+        )
+        set_role(session, email, role)
+        token = client.post(
+            "/v1/auth/login", data={"username": email, "password": password}
+        ).json()["access_token"]
+        return {"Authorization": f"Bearer {token}"}
+
+    return _make_user

@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from app.routes.auth import router as auth_router
+from app.routes.categories import router as categories_router
+from app.routes.products import router as products_router
 from app.routes.users import router as users_router
 
 app = FastAPI(
@@ -9,6 +11,8 @@ app = FastAPI(
 )
 app.include_router(auth_router)
 app.include_router(users_router)
+app.include_router(categories_router)
+app.include_router(products_router)
 
 
 @app.get("/v1/health")
