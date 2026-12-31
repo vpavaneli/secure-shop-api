@@ -1,6 +1,11 @@
 from decimal import Decimal
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+
+from app.security.urls import validate_image_url
+
+ImageUrl = Annotated[str, Field(max_length=500), AfterValidator(validate_image_url)]
 
 
 class ProductCreate(BaseModel):
@@ -11,6 +16,7 @@ class ProductCreate(BaseModel):
     price: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
     stock: int = Field(ge=0)
     category_id: int
+    image_url: ImageUrl | None = None
 
 
 class ProductUpdate(BaseModel):
@@ -21,6 +27,7 @@ class ProductUpdate(BaseModel):
     price: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2)
     stock: int | None = Field(default=None, ge=0)
     category_id: int | None = None
+    image_url: ImageUrl | None = None
 
     @model_validator(mode="after")
     def campos_obrigatorios_nao_podem_ser_nulos(self):
@@ -39,6 +46,7 @@ class ProductPublic(BaseModel):
     price: Decimal
     stock: int
     category_id: int
+    image_url: str | None
 
 
 class ProductPage(BaseModel):

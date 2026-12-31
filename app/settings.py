@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
+    ALLOWED_IMAGE_HOSTS: list[str] = ["cdn.secureshop.com", "images.secureshop.com"]
+
     @property
     def database_url(self) -> URL:
         return URL.create(
